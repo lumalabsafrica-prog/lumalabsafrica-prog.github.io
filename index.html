@@ -91,6 +91,7 @@ nav a.cta{background:var(--orange);color:var(--ink);padding:.55rem 1rem;border-r
 .steps li{border-top:1px solid var(--hair);padding:1.4rem 0}
 .steps span{display:block;font-size:3.2rem;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--orange)}
 .steps b{display:block;color:var(--white);font-size:1.3rem;margin:.6rem 0 .3rem}
+.steps li p{margin:0}
 .two{display:grid;gap:2rem;margin-top:1rem}
 @media(min-width:50rem){.two{grid-template-columns:1fr 1fr}}
 ul.plain{padding-left:1.1rem;margin:0}
@@ -106,17 +107,14 @@ blockquote{margin:1.5rem 0 0;padding-left:1.2rem;border-left:3px solid var(--ora
 .status span.cur{border-color:var(--orange);color:var(--orange)}
 .proj{border:1px solid var(--hair);border-top:4px solid var(--orange);padding:1.8rem}
 .proj h3{font-size:clamp(1.5rem,3vw,2rem);margin:.8rem 0}
-dl{margin:0}
-dt{font-weight:800;margin-top:1.1rem}
-.cs dd{margin:.2rem 0 0}
-.cs>div{border-top:1px solid #dcdee3;padding-bottom:.9rem}
 details{border-top:1px solid #c9ccd2}
 details:last-of-type{border-bottom:1px solid #c9ccd2}
 summary{cursor:pointer;padding:1.3rem 2.4rem 1.3rem 0;font-weight:800;font-size:1.25rem;line-height:1.3;list-style:none;position:relative;color:var(--ink)}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:.2rem;top:1.1rem;font-size:1.6rem;color:var(--orange);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-summary small{display:block;font-weight:400;font-size:.88rem;color:var(--muted);margin-top:.2rem}
+summary small{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .7rem;font-weight:400;font-size:.88rem;color:var(--muted);margin-top:.5rem}
+summary .cat{display:inline-block;background:var(--ink);color:var(--white);font-weight:700;font-size:.76rem;padding:.08rem .6rem;border-radius:2px}
 details p{margin:0 0 1.3rem;max-width:40rem}
 .belief{padding:7rem 0}
 .belief h2{font-size:clamp(2.4rem,8.5vw,6.6rem);font-weight:900;letter-spacing:-.05em;line-height:.95;max-width:14ch;margin:0 0 1.6rem}
@@ -144,7 +142,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
         <li><a href="#approach">Our Approach</a></li>
         <li><a href="#insights">Business Insights</a></li>
         <li><a href="#solutions">Solutions</a></li>
-        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="case-study-kelvin-cave.html">Case Study</a></li>
         <li><a href="#about">About</a></li>
         <li><a class="cta" href="#contact">Contact</a></li>
       </ul>
@@ -189,10 +187,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <h2>We don’t wait for problems to find us. We go looking.</h2>
     <p class="lead">Luma Labs Africa independently investigates business environments and develops solutions in response to the gaps it identifies.</p>
     <ol class="steps">
-      <li><span>01</span><b>Observe</b>We study how businesses operate and how customers interact with them.</li>
-      <li><span>02</span><b>Identify</b>We recognise challenges, friction points and opportunities for improvement.</li>
-      <li><span>03</span><b>Develop</b>We create practical solutions using business strategy, customer experience thinking, design and technology.</li>
-      <li><span>04</span><b>Test &amp; Improve</b>We introduce solutions into real-world environments, learn from their performance and refine them.</li>
+      <li><span>01</span><b>Observe</b><p>We study how businesses operate and how customers interact with them.</p></li>
+      <li><span>02</span><b>Identify</b><p>We recognise challenges, friction points and opportunities for improvement.</p></li>
+      <li><span>03</span><b>Develop</b><p>We create practical solutions using business strategy, customer experience thinking, design and technology.</p></li>
+      <li><span>04</span><b>Test &amp; Improve</b><p>We introduce solutions into real-world environments, learn from their performance and refine them.</p></li>
     </ol>
     <div class="two">
       <div>
@@ -213,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <section class="light" id="investigations">
   <div class="wrap">
     <h2>What we’re paying attention to.</h2>
-    <p class="note">These are questions we are observing. They are not verified findings, and we make no claim that any specific business has these problems.</p>
+    <p class="lead">Here are the everyday friction points we’re currently investigating across Nairobi businesses, and building simple tools to solve.</p>
     <ul class="inv">
       <li>How neighbourhood businesses maintain relationships with customers after a sale.</li>
       <li>How restaurants can reduce friction in reservations and customer communication.</li>
@@ -228,57 +226,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
     <h2>Ideas are only useful when they solve something.</h2>
     <div class="status" aria-label="Solution stages"><span>Concept</span><span>Prototype</span><span class="cur">Pilot</span><span>Tested</span><span>Available</span></div>
     <article class="proj">
-      <span class="badge">Pilot</span>
+      <span class="badge">Live pilot</span>
       <h3>Customer Connection: Kelvin Cave Barber Shop</h3>
-      <p>A simple, branded customer registration experience designed to help a neighbourhood barbershop collect customer details, communicate through preferred channels and give customers the option to connect with its online community.</p>
+      <p>Live pilot: testing how a 30-second WhatsApp registration helps walk-in barbershops stay connected with regulars. Customers share their details, choose how the shop contacts them and can optionally join its online community.</p>
       <ul class="plain">
         <li>Branded customer registration</li>
         <li>WhatsApp and email communication options</li>
         <li>Separate marketing consent</li>
         <li>Optional WhatsApp community invitation</li>
-        <li>Instagram connection (planned, not yet live)</li>
+        <li>Instagram connection (coming next)</li>
       </ul>
-      <p class="note" style="margin-top:1.2rem">An early pilot demonstration of how we identify a gap and develop a practical solution. It has no central database or automated analytics, and we make no claims about retention, sales or revenue.</p>
-      <p style="margin-top:1.2rem"><a class="btn fill" href="https://lumalabsafrica-prog.github.io/Customer-Form/" target="_blank" rel="noopener">Explore the Project</a></p>
+      <p style="margin-top:1.4rem"><a class="btn fill" href="case-study-kelvin-cave.html">Explore the Project</a></p>
     </article>
-  </div>
-</section>
-
-<section id="case-studies">
-  <div class="wrap">
-    <h2>Simplifying Customer Connections for a Neighbourhood Barbershop.</h2>
-    <p class="note">Early-stage pilot. Not a proven business outcome.</p>
-    <dl class="cs">
-      <div><dt>Business context</dt><dd>Kelvin Cave is a local barber shop that serves walk-in and returning customers.</dd></div>
-      <div><dt>Opportunity identified</dt><dd>A shop can learn who its customers are and reach them again, if there is an easy way to connect.</dd></div>
-      <div><dt>The challenge (our working hypothesis)</dt><dd>Customers can leave without the shop having a way to follow up. We are testing this assumption, not asserting it.</dd></div>
-      <div><dt>The proposed solution</dt><dd>A short registration form that sends details to the shop and offers optional channels to stay connected.</dd></div>
-      <div><dt>The customer journey</dt><dd>Open the link, fill in the form, choose consent options, send by WhatsApp or email, then optionally join the community group.</dd></div>
-      <div><dt>The technology</dt><dd>A static web page. It stores nothing and has no central database. Details travel in a message the customer sends.</dd></div>
-      <div><dt>What we are testing</dt><dd>Whether customers complete the form, and whether the shop finds the message format useful.</dd></div>
-      <div><dt>Lessons and next steps</dt><dd>Add the Instagram connection, gather the shop’s feedback and decide what to improve next.</dd></div>
-    </dl>
   </div>
 </section>
 
 <section class="light" id="insights">
   <div class="wrap">
     <h2>Business Insights</h2>
-    <p class="lead">Observations and ideas from our work. These are introductory perspectives, not completed research.</p>
+    <p class="lead">Short observations and ideas from our work on everyday business friction.</p>
     <details>
-      <summary>What happens to your customer relationship after the sale?<small>Customer Retention · 12 Nov 2026</small></summary>
+      <summary>What happens to your customer relationship after the sale?<small><span class="cat">Customer Retention</span> <time datetime="2026-11-12">12 Nov 2026</time></small></summary>
       <p>Many businesses put their effort into the moment of sale. What happens next, whether a customer hears from you again or has a reason to return, is often left to chance. It is worth asking whether that is a choice or an oversight.</p>
     </details>
     <details>
-      <summary>Why small businesses shouldn’t need complicated software to improve customer engagement<small>SME Innovation · 12 Nov 2026</small></summary>
+      <summary>Why small businesses shouldn’t need complicated software to improve customer engagement<small><span class="cat">SME Innovation</span> <time datetime="2026-11-12">12 Nov 2026</time></small></summary>
       <p>Improving engagement doesn’t always call for a large system. A simple, well-designed step, used consistently, can matter more than a powerful tool nobody has time to learn.</p>
     </details>
     <details>
-      <summary>The difference between acquiring customers and retaining them<small>Customer Experience · 12 Nov 2026</small></summary>
+      <summary>The difference between acquiring customers and retaining them<small><span class="cat">Customer Experience</span> <time datetime="2026-11-12">12 Nov 2026</time></small></summary>
       <p>Acquiring a customer and keeping one are different problems with different solutions. Treating them as the same thing can hide where a business is actually losing value.</p>
     </details>
     <details>
-      <summary>How small operational improvements can improve customer experience<small>Business Operations · 12 Nov 2026</small></summary>
+      <summary>How small operational improvements can improve customer experience<small><span class="cat">Business Operations</span> <time datetime="2026-11-12">12 Nov 2026</time></small></summary>
       <p>Customers rarely see a business’s internal processes, but they feel them. Small fixes, like fewer steps to register or a clearer way to reach the shop, often show up as a better experience.</p>
     </details>
   </div>
@@ -302,23 +282,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <section class="dark" id="contact">
   <div class="wrap">
-    <h2>What opportunities are hiding in your business?</h2>
-    <p class="lead">We’re constantly exploring ways to improve businesses and the experiences they create. If you’ve identified an opportunity or would like us to investigate a challenge, let’s talk.</p>
+    <h2>Want to spot hidden friction in your customer journey?</h2>
+    <p class="lead">Message us on WhatsApp to book a free, no-obligation 1-hour shop observation. Or tell us about a challenge you’d like us to look into.</p>
     <form id="cf" novalidate>
       <label>Name<input id="n" autocomplete="name"></label>
       <label>Business name <span>(optional)</span><input id="b" autocomplete="organization"></label>
-      <label>Email<input id="e" type="email" autocomplete="email"></label>
+      <label>Email <span>(needed only if you send by email)</span><input id="e" type="email" autocomplete="email"></label>
       <label>Phone number <span>(optional)</span><input id="p" type="tel" autocomplete="tel"></label>
-      <label>Nature of enquiry
+      <label>What would you like to do?
         <select id="t">
-          <option>General enquiry</option><option>Business improvement enquiry</option>
-          <option>Collaboration opportunity</option><option>Solution development enquiry</option>
+          <option>Free 1-hour shop observation</option><option>Business improvement enquiry</option>
+          <option>Collaboration opportunity</option><option>Solution development enquiry</option><option>General enquiry</option>
         </select>
       </label>
       <label>Message<textarea id="m"></textarea></label>
       <div class="err" id="err" role="alert"></div>
       <div class="cta-row" style="margin-top:0">
-        <button type="button" class="btn fill" id="wa">Start a Conversation on WhatsApp</button>
+        <button type="button" class="btn fill" id="wa">Book a free observation on WhatsApp</button>
         <button type="button" class="btn ghost" id="em">Send by email</button>
       </div>
       <p style="font-size:.88rem">This form stores nothing. It opens WhatsApp or your email app with your message ready, and nothing is sent until you tap Send there.</p>
@@ -349,18 +329,19 @@ $("nav").addEventListener("click", function(e){
   if(e.target.tagName === "A"){ $("nav").classList.remove("open"); $("menu").setAttribute("aria-expanded","false"); }
 });
 
-function compose(){
+function compose(kind){
   var n = $("n").value.trim(), e = $("e").value.trim(), m = $("m").value.trim();
   if(!n) return {err:"Enter your name."};
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return {err:"Enter a valid email address."};
+  if(kind === "em" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return {err:"Enter a valid email address to send by email."};
+  if(kind === "wa" && e && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return {err:"That email address doesn’t look right. Fix it or leave it blank."};
   if(!m) return {err:"Write a short message."};
   return {text:
     "Enquiry type: " + $("t").value + "\nName: " + n +
-    "\nBusiness: " + ($("b").value.trim() || "-") + "\nEmail: " + e +
+    "\nBusiness: " + ($("b").value.trim() || "-") + "\nEmail: " + (e || "-") +
     "\nPhone: " + ($("p").value.trim() || "-") + "\n\n" + m};
 }
 function send(kind){
-  var r = compose();
+  var r = compose(kind);
   if(r.err){ $("err").textContent = r.err; return; }
   if(kind === "wa" && !LUMA_WHATSAPP){ $("err").textContent = "WhatsApp contact isn’t set up yet."; return; }
   if(kind === "em" && !LUMA_EMAIL){ $("err").textContent = "Email contact isn’t set up yet."; return; }
