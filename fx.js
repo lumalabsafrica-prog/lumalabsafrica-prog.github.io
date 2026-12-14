@@ -5,6 +5,7 @@
   // Layout and readability fixes
   var css = document.createElement("style");
   css.textContent =
+    ".hero::before,.hero::after{display:none}" +
     ".hero .hero-foot{grid-template-columns:1fr;gap:1.6rem}" +
     ".hero .hero-foot p{max-width:38rem;font-size:1.2rem}" +
     ".hero h1{font-size:clamp(3rem,10vw,7.2rem)}" +
@@ -21,7 +22,7 @@
 
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 3D sphere of light points with an orbit ring
+  // 3D sphere of light points spinning on a tilted axis
   var cv = document.createElement("canvas");
   cv.id = "orb";
   cv.setAttribute("aria-hidden", "true");
@@ -32,6 +33,14 @@
   for (var i = 0; i < N; i++) {
     var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
     pts.push([Math.cos(a) * r, y, Math.sin(a) * r]);
+  }
+  // Meridian lines make the rotation easy to see
+  var lines = [];
+  for (var m = 0; m < 6; m++) {
+    for (var j = 0; j < 60; j++) {
+      var u = (j / 60) * 6.2832, v = (m / 6) * 3.1416;
+      lines.push([Math.sin(u) * Math.cos(v), Math.cos(u), Math.sin(u) * Math.sin(v)]);
+    }
   }
 
   var size = 0;
@@ -49,8 +58,10 @@
     var z = -p[0] * Math.sin(ay) + p[2] * Math.cos(ay);
     var y = p[1] * Math.cos(ax) - z * Math.sin(ax);
     z = p[1] * Math.sin(ax) + z * Math.cos(ax);
+    // lean the axis sideways, like a globe
+    var lx = x * 0.92 - y * 0.39, ly = x * 0.39 + y * 0.92;
     var s = 3 / (3 - z), R = size * 0.32;
-    return [size / 2 + x * R * s, size / 2 + y * R * s, z, s];
+    return [size / 2 + lx * R * s, size / 2 + ly * R * s, z, s];
   }
 
   function dot(q, rad, color) {
@@ -65,34 +76,27 @@
     py += (ty - py) * 0.05;
     var ay = spin + px, ax = 0.35 + py;
     g.clearRect(0, 0, size, size);
-    for (var i = 0; i < N; i++) {
-      var q = project(pts[i], ay, ax), depth = (q[2] + 1) / 2;
-      var color = i % 9 === 0
+    for (var i = 0; i < lines.length; i++) {
+      var l = project(lines[i], ay, ax);
+      dot(l, 0.9, "rgba(242,140,0," + (0.08 + (l[2] + 1) * 0.22) + ")");
+    }
+    for (var n = 0; n < N; n++) {
+      var q = project(pts[n], ay, ax), depth = (q[2] + 1) / 2;
+      var color = n % 9 === 0
         ? "rgba(242,140,0," + (0.25 + depth * 0.75) + ")"
         : "rgba(255,255,255," + (0.07 + depth * 0.45) + ")";
       dot(q, (0.6 + depth * 1.5) * q[3], color);
     }
-    for (var k = 0; k < 90; k++) {
-      var t = (k / 90) * 6.2832;
-      var o = project([Math.cos(t) * 1.3, Math.sin(t) * 0.35, Math.sin(t) * 1.25], px, ax);
-      dot(o, 1, "rgba(242,140,0,.35)");
-    }
-    var c = spin * 4;
-    var light = project([Math.cos(c) * 1.3, Math.sin(c) * 0.35, Math.sin(c) * 1.25], px, ax);
-    g.shadowColor = "#F28C00";
-    g.shadowBlur = 24;
-    dot(light, 5 * light[3], "#FFB14A");
-    g.shadowBlur = 0;
   }
 
   function loop() {
-    if (!visible || still) { running = false; return; }
-    spin += 0.0035;
+    if (!visible) { running = false; return; }
+    spin += still ? 0.003 : 0.007;
     draw();
     requestAnimationFrame(loop);
   }
   function start() {
-    if (!running && !still) { running = true; requestAnimationFrame(loop); }
+    if (!running) { running = true; requestAnimationFrame(loop); }
   }
 
   resize();
