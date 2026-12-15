@@ -14,13 +14,77 @@
     "@media(min-width:60rem){header nav a:not(.cta){color:#d5d8de}}" +
     "#orb{position:absolute;top:4%;right:-12%;width:70vw;height:70vw;opacity:.35;pointer-events:none}" +
     "@media(min-width:60rem){#orb{top:50%;right:2%;width:38vw;height:38vw;max-width:640px;max-height:640px;transform:translateY(-50%);opacity:.9}}" +
-    ".proj,.three div{transition:transform .2s ease-out;will-change:transform}";
+    ".proj,.three div{transition:transform .2s ease-out;will-change:transform}" +
+    "#opportunity{overflow:clip}" +
+    "#opportunity .w{display:inline-block;transform-origin:50% 100%}" +
+    "#opportunity .three div{position:relative;transform-origin:50% 0}" +
+    "#opportunity .three div::after{content:'';position:absolute;left:0;right:0;top:-2px;height:3px;background:#F28C00;transform-origin:0 50%;transform:scaleX(var(--line,0))}";
   document.head.appendChild(css);
 
   var lead = document.querySelector("#investigations .lead");
   if (lead) lead.textContent = lead.textContent.replace("tools to solve.", "tools to solve them.");
 
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Screen 2: entrance that follows the scroll
+  var items = [];
+  function add(el, delay, apply) { if (el) items.push({ el: el, delay: delay, apply: apply }); }
+
+  var h2 = document.querySelector("#opportunity h2");
+  if (h2) {
+    var words = h2.textContent.trim().split(/\s+/);
+    h2.setAttribute("aria-label", words.join(" "));
+    h2.textContent = "";
+    words.forEach(function (word, i) {
+      var s = document.createElement("span");
+      s.className = "w";
+      s.setAttribute("aria-hidden", "true");
+      s.textContent = word;
+      h2.appendChild(s);
+      h2.appendChild(document.createTextNode(" "));
+      var d = (i / words.length) * 0.5;
+      items.push({ el: s, anchor: h2, delay: d, apply: function (el, p) {
+        el.style.opacity = p;
+        if (!still) {
+          el.style.translate = "0 " + (1 - p) * 40 + "px";
+          el.style.rotate = "x " + (1 - p) * -90 + "deg";
+        }
+      } });
+    });
+  }
+  add(document.querySelector("#opportunity .lead"), 0.1, function (el, p) {
+    el.style.opacity = p;
+    if (!still) el.style.filter = p < 1 ? "blur(" + (1 - p) * 10 + "px)" : "";
+  });
+  document.querySelectorAll("#opportunity .three div").forEach(function (el, i) {
+    add(el, i * 0.15, function (el, p) {
+      el.style.opacity = p;
+      el.style.setProperty("--line", p);
+      if (!still) {
+        el.style.translate = (1 - p) * 90 + "px 0";
+        el.style.rotate = "x " + (1 - p) * -55 + "deg";
+        el.style.scale = 0.9 + p * 0.1;
+      }
+    });
+  });
+
+  function reveal() {
+    var vh = window.innerHeight;
+    items.forEach(function (it) {
+      var top = (it.anchor || it.el).getBoundingClientRect().top;
+      var p = ((vh - top) / (vh * 0.4) - it.delay) / (1 - it.delay);
+      p = Math.max(0, Math.min(1, p));
+      it.apply(it.el, 1 - Math.pow(1 - p, 3));
+    });
+  }
+  var queued = false;
+  window.addEventListener("scroll", function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; reveal(); });
+  }, { passive: true });
+  window.addEventListener("resize", reveal);
+  reveal();
 
   // 3D sphere of light points spinning on a tilted axis
   var cv = document.createElement("canvas");
